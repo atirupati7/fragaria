@@ -1,6 +1,8 @@
 ## Fragaria - From 'r's in Strawberry to Complex Problem-Solving AI
 **Advanced Chain of Thought (CoT) Reasoning API with Reinforcement Learning (RL)**
 
+[![PyPI](https://img.shields.io/pypi/v/fragaria)](https://pypi.org/project/fragaria/) [![Release](https://img.shields.io/github/v/release/sarkar-dipankar/fragaria?sort=semver)](https://github.com/sarkar-dipankar/fragaria/releases) [![License](https://img.shields.io/github/license/sarkar-dipankar/fragaria)](LICENSE)
+
 ![Fragaria Logo](header.png)
 
 Fragaria is a powerful and flexible Chain of Thought (CoT) reasoning library that leverages various Language Model (LLM) providers and incorporates Reinforcement Learning (RL) techniques to solve complex problems and answer intricate questions. Named after the botanical genus of strawberries, Fragaria pays homage to the famous "How many 'r's in strawberry?" problem, symbolizing its ability to tackle both simple and complex queries with equal finesse.
@@ -254,6 +256,12 @@ We welcome contributions to Fragaria! Please follow these steps to contribute:
 5. Submit a pull request to the main Fragaria repository.
 
 Please ensure your code adheres to the project's coding standards and include tests for new features.
+
+### Releasing
+
+1. Add a `## [X.Y.Z] - YYYY-MM-DD` section to [CHANGELOG.md](CHANGELOG.md) and bump the version in `pyproject.toml`.
+2. Tag the commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. The release workflow creates a draft GitHub Release with that changelog section as its notes (it fails if the section is missing). Review it and click **Publish release**; publishing runs the PyPI workflow.
 
 ## License
 
