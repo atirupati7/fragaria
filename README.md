@@ -138,6 +138,11 @@ The API will be available at `http://localhost:8000` (or the host/port specified
 
 You can now send POST requests to `http://localhost:8000/v1/chat/completions` to use the Chain of Thought reasoning capabilities.
 
+Use model `fragaria-dev`; the older spelling `faragia-dev` remains an alias.
+`GET /v1/models` lists both names. Chat responses put the answer text in
+`choices[0].message.content` and the full result breakdown in `fragaria`.
+Token usage is omitted because the reasoning pipeline does not report token counts.
+
 ## API Documentation
 
 Fragaria provides comprehensive API documentation:
@@ -153,7 +158,7 @@ Here are some sample problems you can solve using Fragaria:
 1. The classic strawberry problem:
    ```json
    {
-     "model": "faragia-dev",
+     "model": "fragaria-dev",
      "messages": [
        {"role": "user", "content": "How many 'r's in strawberry?"}
      ]
@@ -163,7 +168,7 @@ Here are some sample problems you can solve using Fragaria:
 2. A more complex age-related puzzle:
    ```json
    {
-     "model": "faragia-dev",
+     "model": "fragaria-dev",
      "messages": [
        {"role": "user", "content": "A princess is as old as the prince will be when the princess is twice as old as the prince was when the princess's age was half the sum of their present age. What is the age of prince and princess? Provide all solutions to that question."}
      ]

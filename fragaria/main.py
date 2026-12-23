@@ -3,7 +3,6 @@
 import os
 import asyncio
 import random
-import json
 import time
 from typing import List, Dict, Optional, Any
 from fastapi import FastAPI, HTTPException, BackgroundTasks
@@ -73,9 +72,25 @@ class ChatCompletionResponse(BaseModel):
     created: int
     model: str
     choices: List[Dict[str, Any]]
-    usage: Dict[str, int]
+    usage: Optional[Dict[str, int]] = None
+    fragaria: Dict[str, Any]
 
-@app.post("/v1/chat/completions", response_model=ChatCompletionResponse, tags=["chat"])
+SUPPORTED_MODELS = ("fragaria-dev", "faragia-dev")
+
+
+@app.get("/v1/models", tags=["chat"])
+async def list_models():
+    return {
+        "object": "list",
+        "data": [
+            {"id": model, "object": "model", "created": 0, "owned_by": "fragaria"}
+            for model in SUPPORTED_MODELS
+        ],
+    }
+
+
+@app.post("/v1/chat/completions", response_model=ChatCompletionResponse,
+          response_model_exclude_none=True, tags=["chat"])
 async def chat_completions(request: ChatCompletionRequest, background_tasks: BackgroundTasks):
     """
     Perform a chat completion using the Chain of Thought reasoning process.
@@ -83,7 +98,7 @@ async def chat_completions(request: ChatCompletionRequest, background_tasks: Bac
     if fragaria_core is None:
         raise HTTPException(status_code=500, detail="Fragaria core not initialized. Please check your configuration.")
     
-    if request.model not in ["faragia-dev"]:
+    if request.model not in SUPPORTED_MODELS:
         raise HTTPException(status_code=400, detail="Unsupported model")
     
     system_prompt = next((msg['content'] for msg in request.messages if msg['role'] == 'system'), "")
@@ -115,16 +130,12 @@ async def chat_completions(request: ChatCompletionRequest, background_tasks: Bac
                 "index": 0,
                 "message": {
                     "role": "assistant",
-                    "content": json.dumps(result, indent=2)
+                    "content": result["result"]
                 },
                 "finish_reason": "stop"
             }
         ],
-        usage={
-            "prompt_tokens": len(conversation_history.split()) + len(latest_user_message.split()),
-            "completion_tokens": len(json.dumps(result).split()),
-            "total_tokens": len(conversation_history.split()) + len(latest_user_message.split()) + len(json.dumps(result).split())
-        }
+        fragaria=result,
     )
     
     background_tasks.add_task(log_interaction, latest_user_message, result, conversation_history)

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The chat endpoint accepts `fragaria-dev`, lists models at `/v1/models`, and returns the answer text in `message.content` (#11).
+
 ## [0.1.2] - 2025-08-28
 
 ### Changed
