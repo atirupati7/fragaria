@@ -21,7 +21,7 @@ setup(
         ],
     },
     author="Dipankar Sarkar",
-    author_email="me@dipankar.name",
+    author_email="25072+dipankar@users.noreply.github.com",
     description="Advanced Chain of Thought (CoT) Reasoning API with Reinforcement Learning (RL)",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",

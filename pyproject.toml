@@ -2,7 +2,7 @@
 name = "fragaria" 
 version = "0.1.2"
 description = "Advanced Chain of Thought (CoT) Reasoning API with Reinforcement Learning (RL)"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = ["Dipankar Sarkar <25072+dipankar@users.noreply.github.com>"]
 readme = "README.md"
 license = "MIT"
 repository = "https://github.com/terraprompt/fragaria"
