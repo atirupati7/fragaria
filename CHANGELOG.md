@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `fragaria.__version__` matches the published version; removed the stale in-package `setup.py` (#12).
+
 ## [0.1.2] - 2025-08-28
 
 ### Changed
