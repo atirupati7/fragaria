@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A new problem type now runs 3 reasoning paths instead of 9 (#7).
+
 ## [0.1.2] - 2025-08-28
 
 ### Changed
