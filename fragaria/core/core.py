@@ -134,16 +134,16 @@ class FragariaCore:
         problem_type = json.loads(problem_type)["problem_type"]
         return problem_type
     
-    async def generate_cot_paths(self, text: str, problem_type: str) -> List[Dict[str, any]]:
+    async def generate_cot_paths(self, text: str, problem_type: str, n: int = 3) -> List[Dict[str, any]]:
         """Generate chain of thought paths for a given problem"""
         example_json = json.dumps({"approaches": [{"method":"<method name>","description":"<method description>","steps":["<detailed step 1>","<detailed step 2>","<detailed step 3>"]}]})
         system_prompt = "You are an AI assistant specialized in generating diverse chain of thought approaches for problem-solving. You will respond in JSON."
-        user_prompt = (f"Generate a list of 3 different chain of thought approaches to analyze the following {problem_type} problem. "
+        user_prompt = (f"Generate a list of {n} different chain of thought approaches to analyze the following {problem_type} problem. "
                       f"Respond in JSON. Example {example_json} \n\nProblem: {text}")
         
         response = await self.call_openai_api(self.model_config["generate"], system_prompt, user_prompt)
         response = json.loads(response)
-        return response["approaches"]
+        return response["approaches"][:n]
     
     async def run_cot_path(self, session: aiohttp.ClientSession, text: str, path: Dict[str, any], problem_type: str, system_prompt: str) -> Dict:
         """Run a single chain of thought path"""
@@ -279,14 +279,15 @@ class FragariaCore:
         stored_paths = self.select_cot_paths(problem_type)
         cot_paths = []
         for path in stored_paths:
-            if path["uses"] == 0:
-                # For new paths, generate a new approach
-                new_path = await self.generate_cot_paths(text, problem_type)
-                cot_paths.extend(new_path)
-            else:
+            if path["uses"] != 0:
                 # For existing paths, adapt them
                 adapted_path = await self.adapt_cot_path(path, problem_type, text, system_prompt)
                 cot_paths.append(adapted_path)
+
+        new_count = sum(path["uses"] == 0 for path in stored_paths)
+        if new_count:
+            new_paths = await self.generate_cot_paths(text, problem_type, n=new_count)
+            cot_paths.extend(new_paths)
         
         async with aiohttp.ClientSession() as session:
             tasks = [self.run_cot_path(session, text, path, problem_type, system_prompt) for path in cot_paths]

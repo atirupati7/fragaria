@@ -2,10 +2,10 @@
 name = "fragaria" 
 version = "0.1.2"
 description = "Advanced Chain of Thought (CoT) Reasoning API with Reinforcement Learning (RL)"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = ["Dipankar Sarkar <25072+dipankar@users.noreply.github.com>"]
 readme = "README.md"
 license = "MIT"
-repository = "https://github.com/terraprompt/fragaria"
+repository = "https://github.com/sarkar-dipankar/fragaria"
 keywords = ["ai", "llm", "chain-of-thought", "reinforcement-learning", "reasoning"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,4 +37,4 @@ fragaria = "fragaria.cli:main"
 fragaria-server = "fragaria.cli:server"
 
 [tool.poetry.urls]
-"Bug Tracker" = "https://github.com/terraprompt/fragaria/issues"
+"Bug Tracker" = "https://github.com/sarkar-dipankar/fragaria/issues"
